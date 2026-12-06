@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alquimia Verde · Tienda</title>
-<meta name="description" content="Alquimia Verde, hogar de cata: café de especialidad, tés, quesos, mieles, untables, salsas, botanas y vino mexicano. Compra en línea y paga con tarjeta o PayPal.">
+<meta name="description" content="Alquimia Verde, hogar de cata: café de especialidad, té, quesos, miel, untables, salsas, botanas y vino de productores mexicanos. Compra en línea, paga con tarjeta o PayPal y recibe en casa.">
 <link rel="canonical" href="https://sitiolisto.github.io/alquimia-verde/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alquimia Verde">
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://sitiolisto.github.io/alquimia-verde/">
 <meta property="og:title" content="Alquimia Verde · Tienda en línea">
-<meta property="og:description" content="Café, té, mieles y vino de productores mexicanos. Compra y paga con tarjeta o PayPal; envío gratis en pedidos mayores a $500.">
+<meta property="og:description" content="Café, té, quesos, mieles y vino de productores mexicanos. Compra en línea, paga con tarjeta o PayPal y recibe en casa: envío gratis en pedidos mayores a $500.">
 <meta property="og:image" content="https://sitiolisto.github.io/alquimia-verde/img/compartir.jpg">
 <meta property="og:image:secure_url" content="https://sitiolisto.github.io/alquimia-verde/img/compartir.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Alquimia Verde, tienda en línea: café, té, mieles y vino de productores mexicanos">
+<meta property="og:image:alt" content="Alquimia Verde, tienda en línea: café, té, quesos, mieles y vino de productores mexicanos">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Alquimia Verde · Tienda en línea">
-<meta name="twitter:description" content="Café, té, mieles y vino de productores mexicanos. Compra y paga con tarjeta o PayPal.">
+<meta name="twitter:description" content="Café, té, quesos, mieles y vino de productores mexicanos. Compra en línea y paga con tarjeta o PayPal.">
 <meta name="twitter:image" content="https://sitiolisto.github.io/alquimia-verde/img/compartir.jpg">
 <link rel="apple-touch-icon" href="img/logo.jpg">
 <link rel="icon" href="img/logo.jpg">
@@ -65,6 +65,8 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 .hero p{color:#cfe1d5;max-width:46ch;font-size:17px;margin:16px 0 22px}
 .go{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:#fff;color:var(--leaf);font-weight:800;text-decoration:none}
 .go.alt{background:transparent;color:#fff;border:1.5px solid #ffffff55;margin-left:8px}
+.perks{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;color:#cfe1d5;font-size:14px;font-weight:500}
+.perks li::before{content:"✓";color:var(--acc);font-weight:800;margin-right:6px}
 .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);align-items:end;position:relative;padding-bottom:22px}
 .shelf::after{content:"";position:absolute;left:-4%;right:-4%;bottom:0;height:22px;background:linear-gradient(#8a5a33,#6b4325);border-radius:6px 6px 0 0;box-shadow:0 -6px 18px -6px #0008}
 .niche{border-radius:999px 999px 14px 14px;overflow:hidden;border:5px solid #ffffff22;box-shadow:0 26px 50px -20px #000c;background:#0003}
@@ -197,7 +199,7 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
 
 <header class="top"><div class="in">
   <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="Logo de Alquimia Verde, hogar de cata"><b>Alquimia Verde</b></a>
-  <nav class="nav" aria-label="Secciones"><a href="#tienda">Tienda</a><a href="#pedir">Cómo pedir</a><a href="#contacto">Contacto</a></nav>
+  <nav class="nav" aria-label="Secciones"><a href="#tienda">Tienda</a><a href="#pedir">Cómo comprar</a><a href="#contacto">Contacto</a></nav>
   <button class="cartbtn" id="openCart" aria-label="Abrir tu pedido">Pedido <span id="count">0</span></button>
 </div></header>
 
@@ -205,9 +207,10 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
   <div class="htext">
     <img class="seal" src="img/logo.jpg" alt="" width="132" height="132">
     <p class="kick">Hogar de cata</p>
-    <h1>Café, té, mieles y vino de productores mexicanos</h1>
-    <p>Una alacena para probar despacio: cafés de especialidad, tés, quesos, mieles, untables, salsas, botanas y vino del Valle de Guadalupe. Compra aquí mismo, paga con tarjeta o PayPal y recibe gratis a domicilio en pedidos mayores a $500.</p>
-    <a class="go" href="#tienda">Ver productos</a><a class="go alt" href="#pedir">Cómo pedir</a>
+    <h1>Café, té, quesos, mieles y vino de productores mexicanos</h1>
+    <p>Lo mejor de una cata, ahora en tu mesa: café de especialidad de Veracruz y Oaxaca, quesos de cabra, manchego y mozzarella, miel, untables y un tinto del Valle de Guadalupe. Elige, paga en línea y recíbelo en casa.</p>
+    <a class="go" href="#tienda">Ver la alacena</a><a class="go alt" href="#pedir">Cómo comprar</a>
+    <ul class="perks"><li>Envío gratis en pedidos mayores a $500</li><li>Pago seguro con tarjeta o PayPal</li><li>Recoge en tienda sin costo</li></ul>
   </div>
   <div class="shelf" aria-hidden="true">
     <div class="niche"><img src="img/yerbera-miel.jpg" alt=""></div>
@@ -218,24 +221,24 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
 
 <section class="band shop" id="tienda"><div class="wrap">
   <h2>La alacena</h2>
-  <p class="sub">Toca una foto para ver la ficha completa. Elige sabor o presentación y agrégalo a tu pedido.</p>
+  <p class="sub">Café, té, quesos, miel, untables, salsas, botanas y vino. Toca una foto para conocer cada producto, elige su presentación y súmalo a tu pedido.</p>
   <div class="bar" id="bar"></div>
   <p class="note">Precios en pesos mexicanos. <b>Envío a domicilio gratis en pedidos mayores a $500.</b> Disponibilidad sujeta a existencias.</p>
   <div class="grid" id="grid"></div>
 </div></section>
 
 <section class="band how" id="pedir"><div class="wrap">
-  <h2>Cómo pedir</h2>
+  <h2>Comprar es así de fácil</h2>
   <ol class="steps">
-    <li><i>uno</i><b>Elige tus productos</b><p>Agrégalos a tu carrito con su presentación; el total se calcula al momento.</p></li>
-    <li><i>dos</i><b>Paga en línea</b><p>Con tarjeta de crédito o débito, o con tu cuenta PayPal, en una página de pago segura.</p></li>
-    <li><i>tres</i><b>Recibe tu pedido</b><p>Envío a domicilio gratis en pedidos mayores a $500, o recoge en tienda. Te llega la confirmación a tu correo.</p></li>
+    <li><i>uno</i><b>Arma tu pedido</b><p>Elige productos y presentaciones. El total, con envío incluido, lo ves antes de pagar.</p></li>
+    <li><i>dos</i><b>Paga en línea</b><p>Con tarjeta de crédito o débito, o con PayPal, en una página de pago segura. Tus datos de tarjeta nunca pasan por la tienda.</p></li>
+    <li><i>tres</i><b>Recíbelo o recógelo</b><p>Envío a domicilio gratis en pedidos mayores a $500 (en pedidos menores cuesta $150), o recoge en tienda sin costo. La confirmación te llega por correo.</p></li>
   </ol>
 </div></section>
 
 <footer class="band foot" id="contacto"><div class="wrap">
-  <div class="fb"><img src="img/logo.jpg" alt=""><div><b>Alquimia Verde</b><p>Hogar de cata · despensa artesanal mexicana</p></div></div>
-  <div><p>Compra en línea</p><p>Pago seguro con tarjeta o PayPal</p></div>
+  <div class="fb"><img src="img/logo.jpg" alt=""><div><b>Alquimia Verde</b><p>Hogar de cata · café, té, quesos, miel y vino de productores mexicanos</p></div></div>
+  <div><p>Pago seguro con tarjeta o PayPal</p><p>Envío gratis en pedidos mayores a $500</p><p>Recoge en tienda sin costo</p></div>
 </div></footer>
 
 <button class="mob" id="mob" hidden>Ver pedido · <span id="mobN">0</span></button>
@@ -310,31 +313,31 @@ const ENVIO = 150;
 
 /* Catálogo. Precios de "LISTA PRECIOS TIANGUIS" (precio al público, MXN). */
 const P = [
- {id:"equimite",cat:"Café",maker:"Ensambles",name:"Café El Equimite",desc:"Café de alta especialidad de Coatepec, Veracruz. 100% orgánico, con certificación LPO-NOP y Orgánico EU.",img:"equimite",v:[{n:"Grano · 500 g",p:330},{n:"Molido · 500 g",p:330}]},
- {id:"ensambles",cat:"Café",maker:"Ensambles",name:"Café Ensambles",desc:"Cafés mexicanos de origen, en bolsa con válvula para conservar el aroma. Elige origen, molienda y tamaño.",img:"ensambles",v:[
+ {id:"equimite",cat:"Café",maker:"Ensambles",name:"Café El Equimite",desc:"Café de alta especialidad de Coatepec, Veracruz, 100% orgánico, con certificación LPO-NOP y Orgánico EU. En grano o molido.",img:"equimite",v:[{n:"Grano · 500 g",p:330},{n:"Molido · 500 g",p:330}]},
+ {id:"ensambles",cat:"Café",maker:"Ensambles",name:"Café Ensambles",desc:"Cafés de origen mexicano: Xochiltepec, Sierra Madre y Niebla Alta. Bolsa con válvula que conserva el aroma; elige origen, molienda y tamaño.",img:"ensambles",v:[
    {n:"Xochiltepec (Oaxaca) · grano · 500 g",p:250},{n:"Xochiltepec (Oaxaca) · molido · 500 g",p:250},
    {n:"Xochiltepec (Oaxaca) · grano · 1 kg",p:500},{n:"Xochiltepec (Oaxaca) · molido · 1 kg",p:500},
    {n:"Sierra Madre · grano · 500 g",p:250},
    {n:"Niebla Alta · grano · 500 g",p:250},{n:"Niebla Alta · molido · 500 g",p:250},{n:"Niebla Alta · grano · 1 kg",p:500},
    {n:"Niebla Alta descafeinado · grano · 500 g",p:250}]},
- {id:"english",cat:"Té",maker:"Balaï Tea House",name:"English Breakfast",desc:"Té negro de Ceilán y Darjeeling. Prepáralo a 100 °C por 5 min. Un sobre.",img:"te-english",p:150},
- {id:"russian",cat:"Té",maker:"Balaï Tea House",name:"Russian Memories",desc:"Té negro: calidez de sabores para los días fríos. 100 °C · 5 min. Un sobre.",img:"te-russian",p:150},
- {id:"puerh",cat:"Té",maker:"Balaï Tea House",name:"Pu erh Tchai",desc:"Té rojo con especias. Nivel de teína alto. 100 °C · 5 min. Un sobre.",img:"te-puerh",p:150},
- {id:"brisa",cat:"Té",maker:"Balaï Tea House",name:"Brisa de verano",desc:"Té blanco con flor de lavanda y vainilla. 100 °C · 3 min. Un sobre.",img:"te-brisa",p:150},
- {id:"sandia",cat:"Té",maker:"Balaï Tea House",name:"Sandía azul",desc:"Mezcla de té azul, té verde y sandía. 100 °C · 3 min. Un sobre.",img:"te-sandia",p:150},
- {id:"mielcacao",cat:"Mieles y untables",maker:"La Yerbera",name:"Miel con cacao",desc:"De la línea Alimentación Consciente. Frasco de 480 g.",img:"yerbera-miel",p:210},
- {id:"arbolito",cat:"Mieles y untables",maker:"El Arbolito",name:"Miel El Arbolito",desc:"Miel de productor veracruzano. Frasco de 480 g.",img:"arbolito",p:150},
- {id:"corazon",cat:"Mieles y untables",maker:"Corazón de Semilla",name:"Crema de avellanas con cacao",desc:"Untable de avellana y cacao. Producto vegano. Frasco de 480 g.",img:"corazon",p:255},
- {id:"naran",cat:"Mieles y untables",maker:"Casa Naran",name:"Crema de cacahuate natural",desc:"Artesanal, ingredientes sanos, producción local. 480 g. Si el aceite se separa es natural: solo mezcla.",img:"naran-natural",p:180},
- {id:"narancacao",cat:"Mieles y untables",maker:"Casa Naran",name:"Crema de cacahuate con cacao",desc:"La crema de cacahuate de Casa Naran con cacao. 480 g. Si el aceite se separa es natural: solo mezcla.",img:"naran-cacao",p:180},
- {id:"salsa",cat:"Salsas",maker:"La Yerbera",name:"Salsa de chile seco con macadamia",desc:"Salsa de chiles secos con nuez de macadamia, de la línea Alimentación Consciente. 480 g.",img:"yerbera-salsa",p:180},
- {id:"malanga",cat:"Botanas",maker:"Verde Antojo",name:"Chips de malanga Malangalanga",desc:"Chips de malanga en tres sabores. Bolsa de 100 g.",img:"malanga",v:[{n:"Originales · 100 g",p:45},{n:"Chipotle · 100 g",p:45},{n:"Adobadas · 100 g",p:45}]},
- {id:"cabra",cat:"Quesos",maker:"Parroquia",name:"Queso de cabra",desc:"Queso de cabra en barra, empacado al vacío. Elige natural, tiza o finas hierbas.",img:"queso-cabra",v:[{n:"Natural · 260 g",p:90},{n:"Tiza · 260 g",p:90},{n:"Finas hierbas · 250 g",p:90}]},
- {id:"mozzarella",cat:"Quesos",maker:"Nave de Italia",name:"Mozzarella al pesto",desc:"Bolitas de mozzarella en pesto, empacadas al vacío. 320 g.",img:"mozzarella-pesto",p:110},
- {id:"manchego",cat:"Quesos",maker:"Parroquia",name:"Queso manchego",desc:"Queso manchego, empacado al vacío. 500 g.",img:"manchego",p:160},
- {id:"hebra",cat:"Quesos",maker:"Galeazzi",name:"Queso de hebra",desc:"Queso de hebra, empacado al vacío. 500 g.",img:"queso-hebra",p:130},
- {id:"prensado",cat:"Quesos",maker:"Galeazzi",name:"Queso prensado",desc:"Queso prensado, empacado al vacío. 500 g.",img:"queso-prensado",p:130},
- {id:"impronto",cat:"Vino",maker:"Impronto",name:"Vino tinto Impronto 2016",desc:"Ensamble de Nebbiolo, Syrah y Dolcetto. Valle de Guadalupe, Ensenada. Botella de 750 ml.",img:"vino",p:520},
+ {id:"english",cat:"Té",maker:"Balaï Tea House",name:"English Breakfast",desc:"El clásico para empezar el día: té negro de Ceilán y Darjeeling. 100 °C · 5 min. Un sobre.",img:"te-english",p:150},
+ {id:"russian",cat:"Té",maker:"Balaï Tea House",name:"Russian Memories",desc:"Té negro con sabores cálidos, para los días fríos. 100 °C · 5 min. Un sobre.",img:"te-russian",p:150},
+ {id:"puerh",cat:"Té",maker:"Balaï Tea House",name:"Pu erh Tchai",desc:"Té rojo con especias y teína alta: un chai con carácter. 100 °C · 5 min. Un sobre.",img:"te-puerh",p:150},
+ {id:"brisa",cat:"Té",maker:"Balaï Tea House",name:"Brisa de verano",desc:"Té blanco con flor de lavanda y vainilla, suave y floral. 100 °C · 3 min. Un sobre.",img:"te-brisa",p:150},
+ {id:"sandia",cat:"Té",maker:"Balaï Tea House",name:"Sandía azul",desc:"Té azul y té verde con sandía, fresco y frutal. 100 °C · 3 min. Un sobre.",img:"te-sandia",p:150},
+ {id:"mielcacao",cat:"Mieles y untables",maker:"La Yerbera",name:"Miel con cacao",desc:"Miel con cacao de la línea Alimentación Consciente, para pan, fruta o yogurt. Frasco de 480 g.",img:"yerbera-miel",p:210},
+ {id:"arbolito",cat:"Mieles y untables",maker:"El Arbolito",name:"Miel El Arbolito",desc:"Miel de productor veracruzano, para endulzar café, té o pan. Frasco de 480 g.",img:"arbolito",p:150},
+ {id:"corazon",cat:"Mieles y untables",maker:"Corazón de Semilla",name:"Crema de avellanas con cacao",desc:"Untable vegano de avellana y cacao, para pan, crepas o fruta. Frasco de 480 g.",img:"corazon",p:255},
+ {id:"naran",cat:"Mieles y untables",maker:"Casa Naran",name:"Crema de cacahuate natural",desc:"Crema de cacahuate artesanal, con ingredientes sanos y producción local. Si el aceite se separa es natural: solo mezcla. 480 g.",img:"naran-natural",p:180},
+ {id:"narancacao",cat:"Mieles y untables",maker:"Casa Naran",name:"Crema de cacahuate con cacao",desc:"La crema de cacahuate de Casa Naran, ahora con cacao. Si el aceite se separa es natural: solo mezcla. 480 g.",img:"naran-cacao",p:180},
+ {id:"salsa",cat:"Salsas",maker:"La Yerbera",name:"Salsa de chile seco con macadamia",desc:"Chiles secos con nuez de macadamia, de la línea Alimentación Consciente. Para tacos, huevos o botana. 480 g.",img:"yerbera-salsa",p:180},
+ {id:"malanga",cat:"Botanas",maker:"Verde Antojo",name:"Chips de malanga Malangalanga",desc:"Chips de malanga en tres sabores: originales, chipotle y adobadas. Bolsa de 100 g.",img:"malanga",v:[{n:"Originales · 100 g",p:45},{n:"Chipotle · 100 g",p:45},{n:"Adobadas · 100 g",p:45}]},
+ {id:"cabra",cat:"Quesos",maker:"Parroquia",name:"Queso de cabra",desc:"Queso de cabra en barra, en tres versiones: natural, tiza o finas hierbas. Empacado al vacío.",img:"queso-cabra",v:[{n:"Natural · 260 g",p:90},{n:"Tiza · 260 g",p:90},{n:"Finas hierbas · 250 g",p:90}]},
+ {id:"mozzarella",cat:"Quesos",maker:"Nave de Italia",name:"Mozzarella al pesto",desc:"Bolitas de mozzarella en pesto, para ensalada, pasta o tabla. Empacadas al vacío. 320 g.",img:"mozzarella-pesto",p:110},
+ {id:"manchego",cat:"Quesos",maker:"Parroquia",name:"Queso manchego",desc:"Queso manchego para tabla, botana o gratinar. Empacado al vacío. 500 g.",img:"manchego",p:160},
+ {id:"hebra",cat:"Quesos",maker:"Galeazzi",name:"Queso de hebra",desc:"Queso de hebra para quesadillas y gratinados. Empacado al vacío. 500 g.",img:"queso-hebra",p:130},
+ {id:"prensado",cat:"Quesos",maker:"Galeazzi",name:"Queso prensado",desc:"Queso prensado para tabla o botana. Empacado al vacío. 500 g.",img:"queso-prensado",p:130},
+ {id:"impronto",cat:"Vino",maker:"Impronto",name:"Vino tinto Impronto 2016",desc:"Tinto del Valle de Guadalupe, Ensenada: ensamble de Nebbiolo, Syrah y Dolcetto, cosecha 2016. Para acompañar quesos. Botella de 750 ml.",img:"vino",p:520},
 ];
 const CATS=["Todo",...new Set(P.map(p=>p.cat))];
 const $=s=>document.querySelector(s);
@@ -367,7 +370,7 @@ function renderGrid(){
    <button class="pic" data-open="${p.id}" aria-label="Ver ficha de ${esc(p.name)}"><img loading="lazy" src="${src(p)}" alt="${esc(p.name)} de ${esc(p.maker)}"></button>
    <div class="in"><span class="maker">${esc(p.maker)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>${selHTML(p,"v")}
    <div class="row">${priceHTML(p,"v")}<button class="add" data-id="${p.id}" data-pre="v">Agregar</button></div></div></article>`).join("")
-  :`<p class="empty">No encontramos productos con esa búsqueda.</p>`;
+  :`<p class="empty">No encontramos nada con esa búsqueda. Prueba con otro producto o marca.</p>`;
 }
 function renderCart(){
   const n=cart.reduce((a,c)=>a+c.q,0);
@@ -375,7 +378,7 @@ function renderCart(){
   $("#items").innerHTML=cart.length?cart.map((c,i)=>{const p=byId(c.id),v=p.v?p.v[c.vi].n:"";return `<div class="it"><img src="${src(p)}" alt="">
    <div><b>${esc(p.name)}</b><small>${esc(v?v+" · ":"")}${money(priceOf(p,c.vi))}</small></div>
    <div class="qty"><button data-d="${i}" aria-label="Quitar uno de ${esc(p.name)}">−</button><span>${c.q}</span><button data-i="${i}" aria-label="Agregar uno de ${esc(p.name)}">+</button></div></div>`}).join("")
-   :`<p class="nothing">Tu carrito está vacío. Agrega productos de la alacena.</p>`;
+   :`<p class="nothing">Tu pedido está vacío. Empieza por la alacena: café, quesos, miel y más.</p>`;
   $("#sub").textContent=money(subtotal());
   $("#toCheckout").disabled=!cart.length;
   $("#shipMsg").innerHTML=!cart.length?"Envío gratis en pedidos mayores a "+money(ENVIO_GRATIS)+".":gratis()?"<b>¡Tu pedido tiene envío gratis!</b>":"Te faltan <b>"+money(falta())+"</b> para envío gratis.";
