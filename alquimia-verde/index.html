@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alquimia Verde · Tienda</title>
-<meta name="description" content="Alquimia Verde, hogar de cata: café de especialidad, tés, mieles, untables, salsas y vino mexicano. Compra en línea y paga con tarjeta o PayPal.">
+<meta name="description" content="Alquimia Verde, hogar de cata: café de especialidad, tés, quesos, mieles, untables, salsas, botanas y vino mexicano. Compra en línea y paga con tarjeta o PayPal.">
 <link rel="canonical" href="https://sitiolisto.github.io/alquimia-verde/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alquimia Verde">
@@ -206,7 +206,7 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
     <img class="seal" src="img/logo.jpg" alt="" width="132" height="132">
     <p class="kick">Hogar de cata</p>
     <h1>Café, té, mieles y vino de productores mexicanos</h1>
-    <p>Una alacena para probar despacio: cafés de especialidad, tés, mieles, untables, salsas y vino del Valle de Guadalupe. Compra aquí mismo, paga con tarjeta o PayPal y recibe gratis a domicilio en pedidos mayores a $500.</p>
+    <p>Una alacena para probar despacio: cafés de especialidad, tés, quesos, mieles, untables, salsas, botanas y vino del Valle de Guadalupe. Compra aquí mismo, paga con tarjeta o PayPal y recibe gratis a domicilio en pedidos mayores a $500.</p>
     <a class="go" href="#tienda">Ver productos</a><a class="go alt" href="#pedir">Cómo pedir</a>
   </div>
   <div class="shelf" aria-hidden="true">
@@ -328,6 +328,12 @@ const P = [
  {id:"naran",cat:"Mieles y untables",maker:"Casa Naran",name:"Crema de cacahuate natural",desc:"Artesanal, ingredientes sanos, producción local. 480 g. Si el aceite se separa es natural: solo mezcla.",img:"naran-natural",p:180},
  {id:"narancacao",cat:"Mieles y untables",maker:"Casa Naran",name:"Crema de cacahuate con cacao",desc:"La crema de cacahuate de Casa Naran con cacao. 480 g. Si el aceite se separa es natural: solo mezcla.",img:"naran-cacao",p:180},
  {id:"salsa",cat:"Salsas",maker:"La Yerbera",name:"Salsa de chile seco con macadamia",desc:"Salsa de chiles secos con nuez de macadamia, de la línea Alimentación Consciente. 480 g.",img:"yerbera-salsa",p:180},
+ {id:"malanga",cat:"Botanas",maker:"Verde Antojo",name:"Chips de malanga Malangalanga",desc:"Chips de malanga en tres sabores. Bolsa de 100 g.",img:"malanga",v:[{n:"Originales · 100 g",p:45},{n:"Chipotle · 100 g",p:45},{n:"Adobadas · 100 g",p:45}]},
+ {id:"cabra",cat:"Quesos",maker:"Parroquia",name:"Queso de cabra",desc:"Queso de cabra en barra, empacado al vacío. Elige natural, tiza o finas hierbas.",img:"queso-cabra",v:[{n:"Natural · 260 g",p:90},{n:"Tiza · 260 g",p:90},{n:"Finas hierbas · 250 g",p:90}]},
+ {id:"mozzarella",cat:"Quesos",maker:"Nave de Italia",name:"Mozzarella al pesto",desc:"Bolitas de mozzarella en pesto, empacadas al vacío. 320 g.",img:"mozzarella-pesto",p:110},
+ {id:"manchego",cat:"Quesos",maker:"Parroquia",name:"Queso manchego",desc:"Queso manchego, empacado al vacío. 500 g.",img:"manchego",p:160},
+ {id:"hebra",cat:"Quesos",maker:"Galeazzi",name:"Queso de hebra",desc:"Queso de hebra, empacado al vacío. 500 g.",img:"queso-hebra",p:130},
+ {id:"prensado",cat:"Quesos",maker:"Galeazzi",name:"Queso prensado",desc:"Queso prensado, empacado al vacío. 500 g.",img:"queso-prensado",p:130},
  {id:"impronto",cat:"Vino",maker:"Impronto",name:"Vino tinto Impronto 2016",desc:"Ensamble de Nebbiolo, Syrah y Dolcetto. Valle de Guadalupe, Ensenada. Botella de 750 ml.",img:"vino",p:520},
 ];
 const CATS=["Todo",...new Set(P.map(p=>p.cat))];
