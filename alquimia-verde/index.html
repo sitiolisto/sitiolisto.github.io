@@ -90,6 +90,8 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 .maker{font-size:13px;color:var(--soft);font-weight:700}
 .card h3{font-size:19px;font-weight:800}
 .card p{margin:0;color:var(--soft);font-size:15px}
+.size{align-self:flex-start;font-size:13px;font-weight:700;color:var(--leaf);background:var(--leaf2);border-radius:999px;padding:3px 10px}
+:root[data-theme=dark] .size{color:#cfe1d5}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .size{color:#cfe1d5}}
 select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;padding:0 10px;margin-top:4px;width:100%}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}
 .price{font-weight:800;white-space:nowrap}.price.q{font-weight:500;color:var(--soft);font-size:14px;white-space:normal;line-height:1.25}
@@ -310,25 +312,25 @@ const ENVIO = 150;
 
 /* Catálogo. Precios de "LISTA PRECIOS TIANGUIS" (precio al público, MXN). */
 const P = [
- {id:"equimite",cat:"Café",maker:"Ensambles",name:"Café El Equimite",desc:"Café de alta especialidad de Coatepec, Veracruz. 100% orgánico, con certificación LPO-NOP y Orgánico EU.",img:"equimite",v:[{n:"Grano · 500 g",p:330},{n:"Molido · 500 g",p:330}]},
+ {id:"equimite",cat:"Café",maker:"Ensambles",name:"Café El Equimite",desc:"Café de alta especialidad de Coatepec, Veracruz. 100% orgánico, con certificación LPO-NOP y Orgánico EU.",img:"equimite",v:[{n:"Grano · 500 g",c:"500 g",p:330},{n:"Molido · 500 g",c:"500 g",p:330}]},
  {id:"ensambles",cat:"Café",maker:"Ensambles",name:"Café Ensambles",desc:"Cafés mexicanos de origen, en bolsa con válvula para conservar el aroma. Elige origen, molienda y tamaño.",img:"ensambles",v:[
-   {n:"Xochiltepec (Oaxaca) · grano · 500 g",p:250},{n:"Xochiltepec (Oaxaca) · molido · 500 g",p:250},
-   {n:"Xochiltepec (Oaxaca) · grano · 1 kg",p:500},{n:"Xochiltepec (Oaxaca) · molido · 1 kg",p:500},
-   {n:"Sierra Madre · grano · 500 g",p:250},
-   {n:"Niebla Alta · grano · 500 g",p:250},{n:"Niebla Alta · molido · 500 g",p:250},{n:"Niebla Alta · grano · 1 kg",p:500},
-   {n:"Niebla Alta descafeinado · grano · 500 g",p:250}]},
- {id:"english",cat:"Té",maker:"Balaï Tea House",name:"English Breakfast",desc:"Té negro de Ceilán y Darjeeling. Prepáralo a 100 °C por 5 min. Un sobre.",img:"te-english",p:150},
- {id:"russian",cat:"Té",maker:"Balaï Tea House",name:"Russian Memories",desc:"Té negro: calidez de sabores para los días fríos. 100 °C · 5 min. Un sobre.",img:"te-russian",p:150},
- {id:"puerh",cat:"Té",maker:"Balaï Tea House",name:"Pu erh Tchai",desc:"Té rojo con especias. Nivel de teína alto. 100 °C · 5 min. Un sobre.",img:"te-puerh",p:150},
- {id:"brisa",cat:"Té",maker:"Balaï Tea House",name:"Brisa de verano",desc:"Té blanco con flor de lavanda y vainilla. 100 °C · 3 min. Un sobre.",img:"te-brisa",p:150},
- {id:"sandia",cat:"Té",maker:"Balaï Tea House",name:"Sandía azul",desc:"Mezcla de té azul, té verde y sandía. 100 °C · 3 min. Un sobre.",img:"te-sandia",p:150},
- {id:"mielcacao",cat:"Mieles y untables",maker:"La Yerbera",name:"Miel con cacao",desc:"De la línea Alimentación Consciente. Frasco de 480 g.",img:"yerbera-miel",p:210},
- {id:"arbolito",cat:"Mieles y untables",maker:"El Arbolito",name:"Miel El Arbolito",desc:"Miel de productor veracruzano. Frasco de 480 g.",img:"arbolito",p:150},
- {id:"corazon",cat:"Mieles y untables",maker:"Corazón de Semilla",name:"Crema de avellanas con cacao",desc:"Untable de avellana y cacao. Producto vegano. Frasco de 480 g.",img:"corazon",p:255},
- {id:"naran",cat:"Mieles y untables",maker:"Casa Naran",name:"Crema de cacahuate natural",desc:"Artesanal, ingredientes sanos, producción local. 480 g. Si el aceite se separa es natural: solo mezcla.",img:"naran-natural",p:180},
- {id:"narancacao",cat:"Mieles y untables",maker:"Casa Naran",name:"Crema de cacahuate con cacao",desc:"La crema de cacahuate de Casa Naran con cacao. 480 g. Si el aceite se separa es natural: solo mezcla.",img:"naran-cacao",p:180},
- {id:"salsa",cat:"Salsas",maker:"La Yerbera",name:"Salsa de chile seco con macadamia",desc:"Salsa de chiles secos con nuez de macadamia, de la línea Alimentación Consciente. 480 g.",img:"yerbera-salsa",p:180},
- {id:"impronto",cat:"Vino",maker:"Impronto",name:"Vino tinto Impronto 2016",desc:"Ensamble de Nebbiolo, Syrah y Dolcetto. Valle de Guadalupe, Ensenada. Botella de 750 ml.",img:"vino",p:520},
+   {n:"Xochiltepec (Oaxaca) · grano · 500 g",c:"500 g",p:250},{n:"Xochiltepec (Oaxaca) · molido · 500 g",c:"500 g",p:250},
+   {n:"Xochiltepec (Oaxaca) · grano · 1 kg",c:"1 kg",p:500},{n:"Xochiltepec (Oaxaca) · molido · 1 kg",c:"1 kg",p:500},
+   {n:"Sierra Madre · grano · 500 g",c:"500 g",p:250},
+   {n:"Niebla Alta · grano · 500 g",c:"500 g",p:250},{n:"Niebla Alta · molido · 500 g",c:"500 g",p:250},{n:"Niebla Alta · grano · 1 kg",c:"1 kg",p:500},
+   {n:"Niebla Alta descafeinado · grano · 500 g",c:"500 g",p:250}]},
+ {id:"english",cat:"Té",maker:"Balaï Tea House",name:"English Breakfast",desc:"Té negro de Ceilán y Darjeeling. Prepáralo a 100 °C por 5 min.",img:"te-english",c:"1 sobre",p:150},
+ {id:"russian",cat:"Té",maker:"Balaï Tea House",name:"Russian Memories",desc:"Té negro: calidez de sabores para los días fríos. 100 °C · 5 min.",img:"te-russian",c:"1 sobre",p:150},
+ {id:"puerh",cat:"Té",maker:"Balaï Tea House",name:"Pu erh Tchai",desc:"Té rojo con especias. Nivel de teína alto. 100 °C · 5 min.",img:"te-puerh",c:"1 sobre",p:150},
+ {id:"brisa",cat:"Té",maker:"Balaï Tea House",name:"Brisa de verano",desc:"Té blanco con flor de lavanda y vainilla. 100 °C · 3 min.",img:"te-brisa",c:"1 sobre",p:150},
+ {id:"sandia",cat:"Té",maker:"Balaï Tea House",name:"Sandía azul",desc:"Mezcla de té azul, té verde y sandía. 100 °C · 3 min.",img:"te-sandia",c:"1 sobre",p:150},
+ {id:"mielcacao",cat:"Mieles y untables",maker:"La Yerbera",name:"Miel con cacao",desc:"De la línea Alimentación Consciente.",img:"yerbera-miel",c:"480 g",p:210},
+ {id:"arbolito",cat:"Mieles y untables",maker:"El Arbolito",name:"Miel El Arbolito",desc:"Miel de productor veracruzano.",img:"arbolito",c:"480 g",p:150},
+ {id:"corazon",cat:"Mieles y untables",maker:"Corazón de Semilla",name:"Crema de avellanas con cacao",desc:"Untable de avellana y cacao. Producto vegano.",img:"corazon",c:"480 g",p:255},
+ {id:"naran",cat:"Mieles y untables",maker:"Casa Naran",name:"Crema de cacahuate natural",desc:"Artesanal, ingredientes sanos, producción local. Si el aceite se separa es natural: solo mezcla.",img:"naran-natural",c:"480 g",p:180},
+ {id:"narancacao",cat:"Mieles y untables",maker:"Casa Naran",name:"Crema de cacahuate con cacao",desc:"La crema de cacahuate de Casa Naran con cacao. Si el aceite se separa es natural: solo mezcla.",img:"naran-cacao",c:"480 g",p:180},
+ {id:"salsa",cat:"Salsas",maker:"La Yerbera",name:"Salsa de chile seco con macadamia",desc:"Salsa de chiles secos con nuez de macadamia, de la línea Alimentación Consciente.",img:"yerbera-salsa",c:"480 g",p:180},
+ {id:"impronto",cat:"Vino",maker:"Impronto",name:"Vino tinto Impronto 2016",desc:"Ensamble de Nebbiolo, Syrah y Dolcetto. Valle de Guadalupe, Ensenada.",img:"vino",c:"750 ml",p:520},
 ];
 const CATS=["Todo",...new Set(P.map(p=>p.cat))];
 const $=s=>document.querySelector(s);
@@ -337,6 +339,8 @@ const money=n=>"$"+n.toLocaleString("es-MX",{minimumFractionDigits:0})+"";
 const src=p=>"img/"+p.img+".jpg";
 const byId=id=>P.find(p=>p.id===id);
 const priceOf=(p,vi)=>p.v?p.v[vi]?.p:p.p;
+const sizeOf=(p,vi)=>p.v?p.v[vi||0].c:p.c;
+const sizeHTML=(p,pre)=>`<span class="size" id="${pre}c-${p.id}">Contenido: ${esc(sizeOf(p,0))}</span>`;
 const minPrice=p=>p.v?Math.min(...p.v.map(x=>x.p)):p.p;
 let cat="Todo",q="",cart=[],lastFocus=null;
 try{cart=JSON.parse(localStorage.getItem("av-cart2")||"[]").filter(c=>byId(c.id)&&priceOf(byId(c.id),c.vi)!=null)}catch(e){cart=[]}
@@ -359,7 +363,7 @@ function renderGrid(){
   const list=P.filter(p=>(cat==="Todo"||p.cat===cat)&&(!t||(p.name+" "+p.maker+" "+p.desc+" "+p.cat+" "+(p.v||[]).map(x=>x.n).join(" ")).toLowerCase().includes(t)));
   $("#grid").innerHTML=list.length?list.map(p=>`<article class="card">
    <button class="pic" data-open="${p.id}" aria-label="Ver ficha de ${esc(p.name)}"><img loading="lazy" src="${src(p)}" alt="${esc(p.name)} de ${esc(p.maker)}"></button>
-   <div class="in"><span class="maker">${esc(p.maker)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>${selHTML(p,"v")}
+   <div class="in"><span class="maker">${esc(p.maker)}</span><h3>${esc(p.name)}</h3>${sizeHTML(p,"v")}<p>${esc(p.desc)}</p>${selHTML(p,"v")}
    <div class="row">${priceHTML(p,"v")}<button class="add" data-id="${p.id}" data-pre="v">Agregar</button></div></div></article>`).join("")
   :`<p class="empty">No encontramos productos con esa búsqueda.</p>`;
 }
@@ -367,7 +371,7 @@ function renderCart(){
   const n=cart.reduce((a,c)=>a+c.q,0);
   $("#count").textContent=n;$("#mobN").textContent=n;$("#mob").hidden=!n;
   $("#items").innerHTML=cart.length?cart.map((c,i)=>{const p=byId(c.id),v=p.v?p.v[c.vi].n:"";return `<div class="it"><img src="${src(p)}" alt="">
-   <div><b>${esc(p.name)}</b><small>${esc(v?v+" · ":"")}${money(priceOf(p,c.vi))}</small></div>
+   <div><b>${esc(p.name)}</b><small>${esc(v?v+" · ":(p.c?p.c+" · ":""))}${money(priceOf(p,c.vi))}</small></div>
    <div class="qty"><button data-d="${i}" aria-label="Quitar uno de ${esc(p.name)}">−</button><span>${c.q}</span><button data-i="${i}" aria-label="Agregar uno de ${esc(p.name)}">+</button></div></div>`}).join("")
    :`<p class="nothing">Tu carrito está vacío. Agrega productos de la alacena.</p>`;
   $("#sub").textContent=money(subtotal());
@@ -386,7 +390,7 @@ function openSheet(id){
   const p=byId(id);lastFocus=document.activeElement;
   $("#sheet").innerHTML=`<div class="ph"><img src="${src(p)}" alt="${esc(p.name)} de ${esc(p.maker)}"></div>
    <div class="tx"><button class="x" data-close aria-label="Cerrar ficha">×</button><span class="maker">${esc(p.maker)} · ${esc(p.cat)}</span>
-   <h3 id="sTitle">${esc(p.name)}</h3><p>${esc(p.desc)}</p>${selHTML(p,"s")}
+   <h3 id="sTitle">${esc(p.name)}</h3>${sizeHTML(p,"s")}<p>${esc(p.desc)}</p>${selHTML(p,"s")}
    <div class="row">${priceHTML(p,"s")}<button class="add" data-id="${p.id}" data-pre="s">Agregar</button></div></div>`;
   $("#sheet").classList.add("on");$("#scrim").classList.add("on");$("#sheet .x").focus();
 }
@@ -401,7 +405,7 @@ function renderCheckout(){
   const r=F().querySelector("[value=envio]"),ok=gratis()||ENVIO!=null;
   r.disabled=!ok;r.closest(".opt").classList.toggle("off",!ok);if(!ok&&r.checked)F().querySelector("[value=recoger]").checked=true;
   const env=envio(),sub=subtotal();
-  $("#coItems").innerHTML=cart.map(c=>{const p=byId(c.id);return `<div class="cline"><img src="${src(p)}" alt=""><span>${c.q} × ${esc(p.name)}<small>${esc(p.v?p.v[c.vi].n:p.maker)}</small></span><b>${money(c.q*priceOf(p,c.vi))}</b></div>`}).join("");
+  $("#coItems").innerHTML=cart.map(c=>{const p=byId(c.id);return `<div class="cline"><img src="${src(p)}" alt=""><span>${c.q} × ${esc(p.name)}<small>${esc(p.v?p.v[c.vi].n:p.c+" · "+p.maker)}</small></span><b>${money(c.q*priceOf(p,c.vi))}</b></div>`}).join("");
   $("#coSub").textContent=money(sub);
   $("#coEnv").textContent=env===0?"Gratis":env==null?"Por definir":money(env);
   $("#coTot").textContent=money(sub+(env||0));
@@ -510,7 +514,7 @@ async function pagar(){
 
 $("#bar").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;renderBar();renderGrid()});
 $("#bar").addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;renderGrid()}});
-document.addEventListener("change",e=>{const s=e.target.closest("select[data-pid]");if(!s)return;const p=byId(s.dataset.pid),el=document.getElementById(s.dataset.pre+"p-"+p.id);if(el)el.textContent=money(p.v[+s.value].p)});
+document.addEventListener("change",e=>{const s=e.target.closest("select[data-pid]");if(!s)return;const p=byId(s.dataset.pid),el=document.getElementById(s.dataset.pre+"p-"+p.id);if(el)el.textContent=money(p.v[+s.value].p);const ce=document.getElementById(s.dataset.pre+"c-"+p.id);if(ce)ce.textContent="Contenido: "+p.v[+s.value].c});
 document.addEventListener("click",e=>{
   const o=e.target.closest("[data-open]");if(o){openSheet(o.dataset.open);return}
   const b=e.target.closest(".add");if(b){const sel=document.getElementById(b.dataset.pre+"-"+b.dataset.id);add(b.dataset.id,sel?+sel.value:null,b);return}
