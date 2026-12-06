@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alquimia Verde · Tienda</title>
+<meta name="description" content="Alquimia Verde, hogar de cata: café de especialidad, tés, mieles, untables, salsas y vino mexicano. Compra en línea y paga con tarjeta o PayPal.">
+<meta property="og:title" content="Alquimia Verde · Hogar de cata">
+<meta property="og:description" content="Despensa artesanal mexicana. Compra en línea y paga con tarjeta o PayPal.">
+<meta property="og:image" content="img/equimite.jpg">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, de despensa artesanal; cuidado como una cava pequeña
+   IDEA: la alacena de cata: cada frasco en su repisa, con su ficha escrita a mano
+   PICTURE: tres nichos en arco (como los de una alacena) con fotos reales de los productos, sobre el verde monstera del logo
+   COLOUR and TYPE: verde monstera profundo, blanco, acento miel; Sacramento (la letra del logo) para el nombre, Figtree para todo
+   LAYOUT: portada en banda verde, filtros por repisa, rejilla de fichas verticales, ficha ampliada, carrito y pantalla de pago con tarjeta o PayPal */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1712);--ink:light-dark(#14231b,#eef3ef);--soft:light-dark(#56665d,#a9b8af);--leaf:#143524;--leaf3:#1d4a33;--leaf2:light-dark(#eef4f0,#14241b);--line:light-dark(#dde6e0,#24382d);--acc:#e9b04a;--card:light-dark(#fff,#11201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+:is(button,a,input,select,textarea):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* barra superior */
+.top{position:sticky;top:0;z-index:20;background:var(--leaf);color:#fff;box-shadow:0 1px 0 #ffffff14}
+.top .in{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #ffffff30}
+.brand b{font:400 32px/1 Sacramento,cursive;white-space:nowrap}
+.nav{display:flex;gap:22px;margin-left:auto}.nav a{color:#d6e6db;text-decoration:none;font-weight:500}.nav a:hover{color:#fff}
+.cartbtn{background:var(--acc);color:#1c1608;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:800;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.cartbtn span{background:#1c1608;color:var(--acc);border-radius:999px;min-width:24px;height:24px;padding:0 6px;display:grid;place-items:center;font-size:13px}
+@media(max-width:760px){.nav{display:none}.cartbtn{margin-left:auto}.brand b{font-size:28px}}
+
+/* portada */
+.hero{background:radial-gradient(120% 90% at 85% 10%,var(--leaf3),var(--leaf) 60%);color:#fff;padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:end}
+.htext{padding-bottom:clamp(32px,5vw,72px)}
+.seal{width:clamp(96px,11vw,132px);height:auto;border-radius:50%;border:3px solid #ffffff2e;box-shadow:0 18px 40px -14px #000a;margin-bottom:18px}
+.hero .kick{font:400 clamp(54px,6vw,86px)/.9 Sacramento,cursive;color:var(--acc);margin:0 0 8px}
+.hero h1{font-size:clamp(32px,4.2vw,50px);font-weight:800}
+.hero p{color:#cfe1d5;max-width:46ch;font-size:17px;margin:16px 0 22px}
+.go{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:#fff;color:var(--leaf);font-weight:800;text-decoration:none}
+.go.alt{background:transparent;color:#fff;border:1.5px solid #ffffff55;margin-left:8px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);align-items:end;position:relative;padding-bottom:22px}
+.shelf::after{content:"";position:absolute;left:-4%;right:-4%;bottom:0;height:22px;background:linear-gradient(#8a5a33,#6b4325);border-radius:6px 6px 0 0;box-shadow:0 -6px 18px -6px #0008}
+.niche{border-radius:999px 999px 14px 14px;overflow:hidden;border:5px solid #ffffff22;box-shadow:0 26px 50px -20px #000c;background:#0003}
+.niche img{width:100%;aspect-ratio:9/16;object-fit:cover}
+@media(min-width:821px){.shelf{margin-top:40px}}
+.niche:nth-child(1){transform:translateY(-14px)}.niche:nth-child(2){transform:translateY(-46px)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.htext{padding-bottom:0}.niche:nth-child(2){transform:translateY(-24px)}.niche:nth-child(1){transform:none}}
+@media(max-width:420px){.go.alt{margin:10px 0 0}}
+
+/* tienda */
+.shop h2,.how h2{font-size:clamp(30px,3.6vw,44px)}
+.sub{color:var(--soft);margin:6px 0 0;max-width:60ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 26px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:500}
+.chip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.search{flex:1 1 220px;max-width:340px;margin-left:auto;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.pic{all:unset;cursor:zoom-in;display:block;aspect-ratio:4/5;background:var(--leaf2);overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;transition:transform .5s}
+.card:hover .pic img{transform:scale(1.04)}
+.card .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.maker{font-size:13px;color:var(--soft);font-weight:700}
+.card h3{font-size:19px;font-weight:800}
+.card p{margin:0;color:var(--soft);font-size:15px}
+select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;padding:0 10px;margin-top:4px;width:100%}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}
+.price{font-weight:800;white-space:nowrap}.price.q{font-weight:500;color:var(--soft);font-size:14px;white-space:normal;line-height:1.25}
+.add{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--leaf);color:#fff;font-weight:700;white-space:nowrap}
+:root[data-theme=dark] .add{background:var(--leaf3)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .add{background:var(--leaf3)}}
+.add.ok{background:var(--acc)!important;color:#1c1608}
+.empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:40px}
+.note{font-size:14px;color:var(--soft);margin:-12px 0 20px}
+
+/* cómo pedir */
+.how{background:var(--leaf2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;padding:0;margin:22px 0 0}
+.steps li{background:var(--card);border-radius:22px;padding:22px;border:1px solid var(--line)}
+.steps b{display:block;font-size:19px;margin-bottom:4px}.steps p{margin:0;color:var(--soft)}
+.steps i{font:400 46px/1 Sacramento,cursive;color:var(--leaf);display:block;font-style:normal}
+:root[data-theme=dark] .steps i{color:var(--acc)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .steps i{color:var(--acc)}}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* pie */
+.foot{background:var(--leaf);color:#d6e6db}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.fb{display:flex;align-items:center;gap:14px}.fb img{width:64px;height:64px;border-radius:50%}
+.foot b{font:400 40px/1 Sacramento,cursive;color:#fff}.foot a{color:#fff;font-weight:700}
+.foot p{margin:4px 0}
+
+/* carrito y ficha */
+.scrim{position:fixed;inset:0;background:#000a;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-20px 0 50px #0005;visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:22px}.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;flex:none}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:56px;height:56px;border-radius:12px;object-fit:cover;object-position:50% 58%}
+.it b{display:block;font-size:15px;line-height:1.25}.it small{color:var(--soft)}
+.qty{display:flex;align-items:center;gap:4px}.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+.df{padding:16px 20px 22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.sum{display:flex;justify-content:space-between;gap:12px;font-size:16px}.sum b{white-space:nowrap}
+.sum.tot{font-size:20px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.pay{min-height:54px;border-radius:999px;border:0;background:var(--leaf);color:#fff;font-weight:800;font-size:17px;width:100%}
+:root[data-theme=dark] .pay{background:var(--leaf3)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pay{background:var(--leaf3)}}
+.pay:disabled{opacity:.5;cursor:not-allowed}
+.fine{font-size:13px;color:var(--soft);margin:0;text-align:center}
+/* pantalla de pago */
+.co{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto}
+.cohead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px max(5vw,16px);background:var(--leaf)}
+.cobody{max-width:1100px;margin:0 auto;padding:28px max(5vw,16px) 48px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:start}
+.cof h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.cof fieldset{border:1px solid var(--line);border-radius:20px;padding:18px 20px 20px;margin:18px 0 0;display:grid;gap:12px}
+.cof legend{font-weight:800;font-size:18px;padding:0 6px}
+.cof label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.cof input:not([type=radio]){min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Figtree,sans-serif;padding:0 14px;font-weight:400}
+.cof input[aria-invalid=true]{border-color:#c0392b;box-shadow:0 0 0 1px #c0392b}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.opt{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--leaf);box-shadow:0 0 0 1px var(--leaf);background:var(--leaf2)}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--leaf);flex:none}
+.opt b{display:block}.opt small{display:block;color:var(--soft);font-weight:400;font-size:14px}
+.opt.off{opacity:.55;cursor:not-allowed}
+#dir{display:grid;gap:12px}#dir[hidden]{display:none}
+.err{color:#c0392b;font-weight:700;min-height:1em;margin:14px 0 0}
+.cos{position:sticky;top:90px;background:var(--leaf2);border-radius:22px;padding:22px;display:grid;gap:12px}
+.cos h3{font-size:22px}
+.cline{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.cline img{width:52px;height:52px;border-radius:10px;object-fit:cover;object-position:50% 58%}
+.cline small{display:block;color:var(--soft)}.cline b{white-space:nowrap}
+.done{max-width:620px;margin:0 auto;padding:48px max(5vw,16px);text-align:center;display:grid;gap:14px;justify-items:center}
+.done h2{font-size:clamp(28px,3.4vw,40px)}.done p{margin:0;color:var(--soft)}
+.done .demo{background:#fff6dc;color:#5a4410;border-radius:14px;padding:12px 16px;font-size:15px}
+.done .go{background:var(--leaf);color:#fff}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:800}
+.rec{width:100%;text-align:left;background:var(--leaf2);border-radius:18px;padding:16px 18px;display:grid;gap:10px}
+.cline.nopic{grid-template-columns:minmax(0,1fr) auto}
+.wa-prev{width:100%;text-align:left;border:1px dashed var(--line);border-radius:18px;padding:14px;background:light-dark(#efeae2,#0b141a)}
+.wa-h{font-size:14px;margin:0 0 10px!important}
+.bub{white-space:pre-wrap;background:light-dark(#d9fdd3,#005c4b);color:light-dark(#111b21,#e9edef);border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:15px;line-height:1.45;max-width:440px;box-shadow:0 1px 1px #0002}
+.sim{position:fixed;inset:0;z-index:70;background:#000b;display:grid;place-items:center;padding:16px}.sim[hidden]{display:none}
+.simc{width:min(400px,100%);background:#fff;color:#1a1f36;border-radius:18px;padding:22px;display:grid;gap:12px;box-shadow:0 30px 70px -20px #000}
+.simtag{margin:0;background:#fff3cd;color:#664d03;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;text-align:center}
+.simm{margin:0;color:#697386;font-weight:600}.simc h3{font-size:34px}
+.simbox{border:1px solid #e3e8ee;border-radius:12px;padding:14px;display:grid;gap:4px;color:#3c4257}.simbox .cnum{font:600 18px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#1a1f36}
+.simc .pay{background:var(--leaf);display:flex;justify-content:center;align-items:center;gap:10px}
+.simx{min-height:44px;border:0;background:transparent;color:#697386;font-weight:600}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid #ffffff55;border-top-color:#fff;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:820px){.cobody{grid-template-columns:1fr}.cos{position:static}}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.nothing{color:var(--soft);text-align:center;padding:40px 0}
+.sheet{position:fixed;z-index:50;inset:50% auto auto 50%;transform:translate(-50%,-46%);width:min(880px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--bg);border-radius:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .25s,transform .25s;box-shadow:0 40px 80px -20px #000b}
+.sheet.on{opacity:1;pointer-events:auto;visibility:visible;transform:translate(-50%,-50%)}
+.sheet .ph img{width:100%;height:100%;max-height:78vh;object-fit:cover;object-position:50% 58%}
+.sheet .tx{padding:26px;display:flex;flex-direction:column;gap:10px;position:relative}
+.sheet .x{position:absolute;top:14px;right:14px}
+.sheet h3{font-size:clamp(26px,3vw,34px);padding-right:52px}
+.sheet p{margin:0;color:var(--soft)}
+.sheet .row{margin-top:auto}
+@media(max-width:680px){.sheet{grid-template-columns:1fr}.sheet .ph img{max-height:46vh}}
+.mob{display:none}
+@media(max-width:760px){.mob{display:flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:30;justify-content:center;align-items:center;gap:10px;min-height:52px;border-radius:999px;border:0;background:var(--acc);color:#1c1608;font-weight:800;box-shadow:0 14px 30px -10px #000b}.mob[hidden]{display:none}body{padding-bottom:76px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+  <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="Logo de Alquimia Verde, hogar de cata"><b>Alquimia Verde</b></a>
+  <nav class="nav" aria-label="Secciones"><a href="#tienda">Tienda</a><a href="#pedir">Cómo pedir</a><a href="#contacto">Contacto</a></nav>
+  <button class="cartbtn" id="openCart" aria-label="Abrir tu pedido">Pedido <span id="count">0</span></button>
+</div></header>
+
+<section class="hero band" id="inicio"><div class="wrap">
+  <div class="htext">
+    <img class="seal" src="img/logo.jpg" alt="" width="132" height="132">
+    <p class="kick">Hogar de cata</p>
+    <h1>Café, té, mieles y vino de pequeños productores mexicanos</h1>
+    <p>Una alacena para probar despacio: cafés de especialidad, tés, mieles, untables, salsas y vino del Valle de Guadalupe. Compra aquí mismo, paga con tarjeta o PayPal y recibe gratis a domicilio en pedidos mayores a $500.</p>
+    <a class="go" href="#tienda">Ver productos</a><a class="go alt" href="#pedir">Cómo pedir</a>
+  </div>
+  <div class="shelf" aria-hidden="true">
+    <div class="niche"><img src="img/yerbera-miel.jpg" alt=""></div>
+    <div class="niche"><img src="img/equimite.jpg" alt=""></div>
+    <div class="niche"><img src="img/te-sandia.jpg" alt=""></div>
+  </div>
+</div></section>
+
+<section class="band shop" id="tienda"><div class="wrap">
+  <h2>La alacena</h2>
+  <p class="sub">Toca una foto para ver la ficha completa. Elige sabor o presentación y agrégalo a tu pedido.</p>
+  <div class="bar" id="bar"></div>
+  <p class="note">Precios en pesos mexicanos. <b>Envío a domicilio gratis en pedidos mayores a $500.</b> Disponibilidad sujeta a existencias.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band how" id="pedir"><div class="wrap">
+  <h2>Cómo pedir</h2>
+  <ol class="steps">
+    <li><i>uno</i><b>Elige tus productos</b><p>Agrégalos a tu carrito con su presentación; el total se calcula al momento.</p></li>
+    <li><i>dos</i><b>Paga en línea</b><p>Con tarjeta de crédito o débito, o con tu cuenta PayPal, en una página de pago segura.</p></li>
+    <li><i>tres</i><b>Recibe tu pedido</b><p>Envío a domicilio gratis en pedidos mayores a $500, o recoge en tienda. Te llega la confirmación a tu correo.</p></li>
+  </ol>
+</div></section>
+
+<footer class="band foot" id="contacto"><div class="wrap">
+  <div class="fb"><img src="img/logo.jpg" alt=""><div><b>Alquimia Verde</b><p>Hogar de cata · despensa artesanal mexicana</p></div></div>
+  <div><p>Compra en línea</p><p>Pago seguro con tarjeta o PayPal</p></div>
+</div></footer>
+
+<button class="mob" id="mob" hidden>Ver pedido · <span id="mobN">0</span></button>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Tu pedido">
+  <div class="dh"><h3>Tu pedido</h3><button class="x" id="closeCart" aria-label="Cerrar pedido">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <div class="sum"><span>Subtotal</span><b id="sub">$0</b></div>
+    <button class="pay" id="toCheckout">Continuar al pago</button>
+    <p class="fine" id="shipMsg"></p>
+  </div>
+</aside>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle"></div>
+
+<section class="co" id="co" role="dialog" aria-modal="true" aria-labelledby="coTitle" hidden>
+  <div class="cohead"><a class="brand" href="#inicio" data-coclose><img src="img/logo.jpg" alt=""><b>Alquimia Verde</b></a><button class="x" data-coclose aria-label="Volver a la tienda">×</button></div>
+  <div class="cobody" id="cobody">
+    <form class="cof" id="cof" novalidate>
+      <h2 id="coTitle">Finalizar compra</h2>
+      <fieldset><legend>Contacto</legend>
+        <label>Nombre completo<input name="nombre" autocomplete="name" required></label>
+        <div class="two"><label>Correo<input name="correo" type="email" autocomplete="email" required></label>
+        <label>Teléfono<input name="tel" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +\(\)\-]{10,}" required></label></div>
+      </fieldset>
+      <fieldset><legend>Entrega</legend>
+        <label class="opt"><input type="radio" name="entrega" value="recoger" checked><span><b>Recoger en tienda</b><small>Sin costo. Te avisamos por correo cuando esté listo.</small></span></label>
+        <label class="opt"><input type="radio" name="entrega" value="envio"><span><b>Envío a domicilio</b><small id="envioTxt"></small></span></label>
+        <div id="dir" hidden>
+          <label>Calle y número<input name="calle" autocomplete="street-address"></label>
+          <div class="two"><label>Colonia<input name="colonia"></label><label>Código postal<input name="cp" inputmode="numeric" pattern="[0-9]{5}" autocomplete="postal-code"></label></div>
+          <div class="two"><label>Ciudad<input name="ciudad" autocomplete="address-level2"></label><label>Estado<input name="estado" autocomplete="address-level1"></label></div>
+          <label>Referencias (opcional)<input name="ref"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Pago</legend>
+        <label class="opt"><input type="radio" name="pago" value="tarjeta" checked><span><b>Tarjeta de crédito o débito</b><small>Visa, Mastercard y American Express. Pago seguro procesado por Stripe.</small></span></label>
+        <label class="opt"><input type="radio" name="pago" value="paypal"><span><b>PayPal</b><small>Paga con tu cuenta PayPal o con tarjeta a través de PayPal.</small></span></label>
+        <p class="fine">Tus datos de tarjeta se capturan en la página segura del procesador de pago; esta tienda nunca los ve ni los guarda.</p>
+      </fieldset>
+      <p class="err" id="coErr" role="alert"></p>
+    </form>
+    <aside class="cos">
+      <h3>Tu compra</h3>
+      <div id="coItems"></div>
+      <div class="sum"><span>Subtotal</span><b id="coSub"></b></div>
+      <div class="sum"><span>Envío</span><b id="coEnv"></b></div>
+      <div class="sum tot"><span>Total</span><b id="coTot"></b></div>
+      <button class="pay" id="payBtn" form="cof" type="submit">Pagar</button>
+      <div id="ppBox"></div>
+    </aside>
+  </div>
+</section>
+<div class="sim" id="sim" hidden></div>
+
+<script>
+{
+/* ===== Configuración de la tienda =====
+   PAGOS: se activan al dar de alta las cuentas. Mientras estén vacías, el botón Pagar muestra una vista de demostración y NO cobra.
+   - PAYPAL_CLIENT_ID: el "Client ID" de la app de PayPal (developer.paypal.com). Con él, los botones de PayPal cobran en MXN directo en esta página.
+   - STRIPE_ENDPOINT: URL de una función (Vercel/Netlify/Cloudflare) que crea una Stripe Checkout Session con el carrito y responde {url}. Stripe pide servidor para cobrar montos variables.
+   ENVIO_GRATIS: el envío a domicilio es gratis en pedidos mayores a esta cantidad.
+   ENVIO: costo del envío en pedidos menores (null = sin envío, solo recoger).
+   AVISO_ENDPOINT: URL de una función que recibe el pedido pagado y manda el aviso por WhatsApp a la tienda (WhatsApp Cloud API).
+     Con Stripe, el aviso lo manda el webhook de Stripe al confirmarse el pago. Mientras esté vacío, la simulación muestra cómo llegaría. */
+const PAYPAL_CLIENT_ID = "";
+const STRIPE_ENDPOINT = "";
+const AVISO_ENDPOINT = "";
+const ENVIO_GRATIS = 500;
+const ENVIO = 150;
+
+/* Catálogo. Precios de "LISTA PRECIOS TIANGUIS" (precio al público, MXN). */
+const P = [
+ {id:"equimite",cat:"Café",maker:"Ensambles",name:"Café El Equimite",desc:"Café de alta especialidad de Coatepec, Veracruz. 100% orgánico, con certificación LPO-NOP y Orgánico EU.",img:"equimite",v:[{n:"Grano · 500 g",p:330},{n:"Molido · 500 g",p:330}]},
+ {id:"ensambles",cat:"Café",maker:"Ensambles",name:"Café Ensambles",desc:"Cafés mexicanos de origen, en bolsa con válvula para conservar el aroma. Elige origen, molienda y tamaño.",img:"ensambles",v:[
+   {n:"Xochiltepec (Oaxaca) · grano · 500 g",p:250},{n:"Xochiltepec (Oaxaca) · molido · 500 g",p:250},
+   {n:"Xochiltepec (Oaxaca) · grano · 1 kg",p:500},{n:"Xochiltepec (Oaxaca) · molido · 1 kg",p:500},
+   {n:"Sierra Madre · grano · 500 g",p:250},
+   {n:"Niebla Alta · grano · 500 g",p:250},{n:"Niebla Alta · molido · 500 g",p:250},{n:"Niebla Alta · grano · 1 kg",p:500},
+   {n:"Niebla Alta descafeinado · grano · 500 g",p:250}]},
+ {id:"english",cat:"Té",maker:"Balaï Tea House",name:"English Breakfast",desc:"Té negro de Ceilán y Darjeeling. Prepáralo a 100 °C por 5 min. Un sobre.",img:"te-english",p:150},
+ {id:"russian",cat:"Té",maker:"Balaï Tea House",name:"Russian Memories",desc:"Té negro: calidez de sabores para los días fríos. 100 °C · 5 min. Un sobre.",img:"te-russian",p:150},
+ {id:"puerh",cat:"Té",maker:"Balaï Tea House",name:"Pu erh Tchai",desc:"Té rojo con especias. Nivel de teína alto. 100 °C · 5 min. Un sobre.",img:"te-puerh",p:150},
+ {id:"brisa",cat:"Té",maker:"Balaï Tea House",name:"Brisa de verano",desc:"Té blanco con flor de lavanda y vainilla. 100 °C · 3 min. Un sobre.",img:"te-brisa",p:150},
+ {id:"sandia",cat:"Té",maker:"Balaï Tea House",name:"Sandía azul",desc:"Mezcla de té azul, té verde y sandía. 100 °C · 3 min. Un sobre.",img:"te-sandia",p:150},
+ {id:"mielcacao",cat:"Mieles y untables",maker:"La Yerbera",name:"Miel con cacao",desc:"De la línea Alimentación Consciente. Frasco de 480 g.",img:"yerbera-miel",p:210},
+ {id:"arbolito",cat:"Mieles y untables",maker:"El Arbolito",name:"Miel El Arbolito",desc:"Miel de productor veracruzano. Frasco de 480 g.",img:"arbolito",p:150},
+ {id:"corazon",cat:"Mieles y untables",maker:"Corazón de Semilla",name:"Crema de avellanas con cacao",desc:"Untable de avellana y cacao. Producto vegano. Frasco de 480 g.",img:"corazon",p:255},
+ {id:"naran",cat:"Mieles y untables",maker:"Casa Naran",name:"Crema de cacahuate natural",desc:"Artesanal, ingredientes sanos, producción local. 480 g. Si el aceite se separa es natural: solo mezcla.",img:"naran-natural",p:180},
+ {id:"narancacao",cat:"Mieles y untables",maker:"Casa Naran",name:"Crema de cacahuate con cacao",desc:"La crema de cacahuate de Casa Naran con cacao. 480 g. Si el aceite se separa es natural: solo mezcla.",img:"naran-cacao",p:180},
+ {id:"salsa",cat:"Salsas",maker:"La Yerbera",name:"Salsa de chile seco con macadamia",desc:"Salsa de chiles secos con nuez de macadamia, de la línea Alimentación Consciente. 480 g.",img:"yerbera-salsa",p:180},
+ {id:"impronto",cat:"Vino",maker:"Impronto",name:"Vino tinto Impronto 2016",desc:"Ensamble de Nebbiolo, Syrah y Dolcetto. Valle de Guadalupe, Ensenada. Botella de 750 ml.",img:"vino",p:520},
+];
+const CATS=["Todo",...new Set(P.map(p=>p.cat))];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+n.toLocaleString("es-MX",{minimumFractionDigits:0})+"";
+const src=p=>"img/"+p.img+".jpg";
+const byId=id=>P.find(p=>p.id===id);
+const priceOf=(p,vi)=>p.v?p.v[vi]?.p:p.p;
+const minPrice=p=>p.v?Math.min(...p.v.map(x=>x.p)):p.p;
+let cat="Todo",q="",cart=[],lastFocus=null;
+try{cart=JSON.parse(localStorage.getItem("av-cart2")||"[]").filter(c=>byId(c.id)&&priceOf(byId(c.id),c.vi)!=null)}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem("av-cart2",JSON.stringify(cart))}catch(e){}};
+const subtotal=()=>cart.reduce((a,c)=>a+c.q*priceOf(byId(c.id),c.vi),0);
+
+function priceHTML(p,pre){
+  if(!p.v)return `<span class="price">${money(p.p)}</span>`;
+  const same=p.v.every(x=>x.p===p.v[0].p);
+  return `<span class="price" id="${pre}p-${p.id}">${same?money(p.v[0].p):"desde "+money(minPrice(p))}</span>`;
+}
+const selHTML=(p,pre)=>p.v?`<select id="${pre}-${p.id}" data-pid="${p.id}" data-pre="${pre}" aria-label="Presentación de ${esc(p.name)}">${p.v.map((x,i)=>`<option value="${i}">${esc(x.n)} — ${money(x.p)}</option>`).join("")}</select>`:"";
+
+function renderBar(){
+  $("#bar").innerHTML=CATS.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("")+
+  `<input class="search" id="q" type="search" placeholder="Buscar producto o marca" value="${esc(q)}" aria-label="Buscar producto o marca">`;
+}
+function renderGrid(){
+  const t=q.trim().toLowerCase();
+  const list=P.filter(p=>(cat==="Todo"||p.cat===cat)&&(!t||(p.name+" "+p.maker+" "+p.desc+" "+p.cat+" "+(p.v||[]).map(x=>x.n).join(" ")).toLowerCase().includes(t)));
+  $("#grid").innerHTML=list.length?list.map(p=>`<article class="card">
+   <button class="pic" data-open="${p.id}" aria-label="Ver ficha de ${esc(p.name)}"><img loading="lazy" src="${src(p)}" alt="${esc(p.name)} de ${esc(p.maker)}"></button>
+   <div class="in"><span class="maker">${esc(p.maker)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>${selHTML(p,"v")}
+   <div class="row">${priceHTML(p,"v")}<button class="add" data-id="${p.id}" data-pre="v">Agregar</button></div></div></article>`).join("")
+  :`<p class="empty">No encontramos productos con esa búsqueda.</p>`;
+}
+function renderCart(){
+  const n=cart.reduce((a,c)=>a+c.q,0);
+  $("#count").textContent=n;$("#mobN").textContent=n;$("#mob").hidden=!n;
+  $("#items").innerHTML=cart.length?cart.map((c,i)=>{const p=byId(c.id),v=p.v?p.v[c.vi].n:"";return `<div class="it"><img src="${src(p)}" alt="">
+   <div><b>${esc(p.name)}</b><small>${esc(v?v+" · ":"")}${money(priceOf(p,c.vi))}</small></div>
+   <div class="qty"><button data-d="${i}" aria-label="Quitar uno de ${esc(p.name)}">−</button><span>${c.q}</span><button data-i="${i}" aria-label="Agregar uno de ${esc(p.name)}">+</button></div></div>`}).join("")
+   :`<p class="nothing">Tu carrito está vacío. Agrega productos de la alacena.</p>`;
+  $("#sub").textContent=money(subtotal());
+  $("#toCheckout").disabled=!cart.length;
+  $("#shipMsg").innerHTML=!cart.length?"Envío gratis en pedidos mayores a "+money(ENVIO_GRATIS)+".":gratis()?"<b>¡Tu pedido tiene envío gratis!</b>":"Te faltan <b>"+money(falta())+"</b> para envío gratis.";
+  save();
+}
+function add(id,vi,btn){
+  const f=cart.find(c=>c.id===id&&c.vi===vi);f?f.q++:cart.push({id,vi,q:1});renderCart();
+  if(btn){btn.textContent="Agregado ✓";btn.classList.add("ok");setTimeout(()=>{btn.textContent="Agregar";btn.classList.remove("ok")},1200)}
+}
+const anyOpen=()=>$("#drawer").classList.contains("on")||$("#sheet").classList.contains("on");
+function closeAll(){$("#drawer").classList.remove("on");$("#sheet").classList.remove("on");$("#scrim").classList.remove("on");if(lastFocus)lastFocus.focus()}
+function openCart(){lastFocus=document.activeElement;$("#sheet").classList.remove("on");$("#drawer").classList.add("on");$("#scrim").classList.add("on");$("#closeCart").focus()}
+function openSheet(id){
+  const p=byId(id);lastFocus=document.activeElement;
+  $("#sheet").innerHTML=`<div class="ph"><img src="${src(p)}" alt="${esc(p.name)} de ${esc(p.maker)}"></div>
+   <div class="tx"><button class="x" data-close aria-label="Cerrar ficha">×</button><span class="maker">${esc(p.maker)} · ${esc(p.cat)}</span>
+   <h3 id="sTitle">${esc(p.name)}</h3><p>${esc(p.desc)}</p>${selHTML(p,"s")}
+   <div class="row">${priceHTML(p,"s")}<button class="add" data-id="${p.id}" data-pre="s">Agregar</button></div></div>`;
+  $("#sheet").classList.add("on");$("#scrim").classList.add("on");$("#sheet .x").focus();
+}
+
+/* ===== Pago ===== */
+const CO_HTML=$("#cobody").innerHTML;
+const F=()=>$("#cof");
+const gratis=()=>subtotal()>ENVIO_GRATIS;
+const falta=()=>Math.max(0,ENVIO_GRATIS-subtotal()+1);
+const envio=()=>F().entrega.value==="envio"?(gratis()?0:ENVIO):0;
+function renderCheckout(){
+  const r=F().querySelector("[value=envio]"),ok=gratis()||ENVIO!=null;
+  r.disabled=!ok;r.closest(".opt").classList.toggle("off",!ok);if(!ok&&r.checked)F().querySelector("[value=recoger]").checked=true;
+  const env=envio(),sub=subtotal();
+  $("#coItems").innerHTML=cart.map(c=>{const p=byId(c.id);return `<div class="cline"><img src="${src(p)}" alt=""><span>${c.q} × ${esc(p.name)}<small>${esc(p.v?p.v[c.vi].n:p.maker)}</small></span><b>${money(c.q*priceOf(p,c.vi))}</b></div>`}).join("");
+  $("#coSub").textContent=money(sub);
+  $("#coEnv").textContent=env===0?"Gratis":env==null?"Por definir":money(env);
+  $("#coTot").textContent=money(sub+(env||0));
+  $("#envioTxt").textContent=gratis()?"Gratis en tu pedido: es mayor a "+money(ENVIO_GRATIS)+".":(ENVIO==null?"":"Costo: "+money(ENVIO)+". ")+"Gratis en pedidos mayores a "+money(ENVIO_GRATIS)+" (te faltan "+money(falta())+").";
+  const dir=F().entrega.value==="envio";$("#dir").hidden=!dir;
+  ["calle","colonia","cp","ciudad","estado"].forEach(n=>F()[n].required=dir);
+  $("#payBtn").textContent=(F().pago.value==="paypal"?"Pagar con PayPal ":"Pagar con tarjeta ")+money(sub+(env||0));
+}
+function openCheckout(){
+  if(!cart.length)return;closeAll();$("#co").hidden=false;document.body.style.overflow="hidden";
+  if(!$("#cof"))$("#cobody").innerHTML=CO_HTML;
+  renderCheckout();$("#co").scrollTop=0;F().nombre.focus();
+}
+function closeCheckout(){$("#co").hidden=true;document.body.style.overflow=""}
+function pedido(){
+  const f=new FormData(F()),d=Object.fromEntries(f.entries()),env=envio();
+  return {cliente:d,items:cart.map(c=>{const p=byId(c.id);return {id:c.id,nombre:p.name,presentacion:p.v?p.v[c.vi].n:"",cantidad:c.q,precio:priceOf(p,c.vi)}}),
+    subtotal:subtotal(),envio:env||0,total:subtotal()+(env||0),moneda:"MXN"};
+}
+function folio(){return "AV-"+Date.now().toString(36).slice(-5).toUpperCase()}
+/* Mensaje que le llega a la tienda por WhatsApp para surtir el pedido (solo a la tienda; el cliente paga en la web). */
+function avisoTexto(o){
+  const c=o.cliente,env=c.entrega==="envio";
+  return [`Nuevo pedido ${o.folio} · PAGADO`,
+   `Cliente: ${c.nombre} · ${c.tel}`,
+   env?`Entrega: envío a domicilio${o.envio?" ("+money(o.envio)+")":" (gratis)"}\n${c.calle}, col. ${c.colonia}, CP ${c.cp}, ${c.ciudad}, ${c.estado}${c.ref?"\nRef.: "+c.ref:""}`:"Entrega: recoge en tienda",
+   "",
+   "Surtir:",
+   ...o.items.map(i=>`• ${i.cantidad} × ${i.nombre}${i.presentacion?" ("+i.presentacion+")":""}`),
+   "",
+   `Total pagado: ${money(o.total)} con ${c.pago==="paypal"?"PayPal":"tarjeta"}`].join("\n");
+}
+async function avisar(o){
+  if(!AVISO_ENDPOINT)return false;
+  try{await fetch(AVISO_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pedido:o,mensaje:avisoTexto(o)})});return true}catch(e){return false}
+}
+function exito(o,demo){
+  const name=esc((o.cliente.nombre||"").split(" ")[0]);
+  const lines=o.items.map(i=>`<div class="cline nopic"><span>${i.cantidad} × ${esc(i.nombre)}<small>${esc(i.presentacion)}</small></span><b>${money(i.cantidad*i.precio)}</b></div>`).join("");
+  $("#cobody").innerHTML=`<div class="done">
+   ${demo?`<p class="demo">Modo de prueba: el pago fue simulado y no se cobró nada.</p>`:""}
+   <div class="tick" aria-hidden="true">✓</div>
+   <h2>¡Gracias por tu compra, ${name}!</h2>
+   <p>Pedido <b>${o.folio}</b> · pagado con ${o.cliente.pago==="paypal"?"PayPal":"tarjeta"}. Te enviamos la confirmación a <b>${esc(o.cliente.correo||"")}</b>.</p>
+   <div class="rec">${lines}
+    <div class="sum"><span>Envío</span><b>${o.cliente.entrega==="envio"?(o.envio?money(o.envio):"Gratis"):"Recoges en tienda"}</b></div>
+    <div class="sum tot"><span>Total pagado</span><b>${money(o.total)}</b></div></div>
+   <p>${o.cliente.entrega==="envio"?"Preparamos tu pedido y te lo enviamos a la dirección que nos diste.":"Te avisamos por correo cuando tu pedido esté listo para recoger."}</p>
+   ${demo?`<div class="wa-prev"><p class="wa-h">Así le llega el aviso a Alquimia Verde por WhatsApp para surtir el pedido:</p><div class="bub">${esc(avisoTexto(o))}</div></div>`:""}
+   <a class="go" href="#tienda" data-coclose>Seguir comprando</a></div>`;
+  $("#co").scrollTop=0;
+  cart=[];renderCart();
+  if(!demo)avisar(o);
+}
+/* Simulación de la pasarela: se usa mientras no haya cuentas conectadas. No pide ni guarda datos de tarjeta. */
+function simular(o){
+  const pp=o.cliente.pago==="paypal";
+  $("#sim").innerHTML=`<div class="simc" role="dialog" aria-modal="true" aria-labelledby="simT">
+   <p class="simtag">Modo de prueba · no se cobra nada</p>
+   <p class="simm">Alquimia Verde</p><h3 id="simT">${money(o.total)} MXN</h3>
+   ${pp?`<div class="simbox"><b>Pago con PayPal</b><span>Cuenta de prueba: cliente@ejemplo.com</span></div>`
+       :`<div class="simbox"><b>Tarjeta de prueba</b><span class="cnum">4242 4242 4242 4242</span><span>Vence 12/34 · CVC 123</span></div>`}
+   <button class="pay" id="simPay">Pagar ${money(o.total)}</button>
+   <button class="simx" id="simCancel">Cancelar y volver</button></div>`;
+  $("#sim").hidden=false;$("#simPay").focus();
+  $("#simCancel").onclick=()=>{$("#sim").hidden=true;$("#payBtn").focus()};
+  $("#simPay").onclick=()=>{const b=$("#simPay");b.disabled=true;$("#simCancel").hidden=true;b.innerHTML=`<span class="spin"></span> Procesando pago…`;
+    setTimeout(()=>{$("#sim").hidden=true;exito(o,true)},1600)};
+}
+function valid(){
+  const f=F();let ok=true,first=null;
+  [...f.querySelectorAll("input")].forEach(i=>{const bad=!i.checkValidity();i.setAttribute("aria-invalid",bad);if(bad&&!first)first=i;ok=ok&&!bad});
+  if(F().entrega.value==="envio"&&!gratis()&&ENVIO==null){$("#coErr").textContent="El envío a domicilio es gratis en pedidos mayores a "+money(ENVIO_GRATIS)+"; agrega más productos o elige recoger en tienda.";$("#coErr").scrollIntoView({block:"center"});return false}
+  $("#coErr").textContent=ok?"":"Revisa los campos marcados en rojo.";if(first)first.focus();return ok;
+}
+let ppLoaded=null;
+function loadPayPal(){
+  if(ppLoaded)return ppLoaded;
+  ppLoaded=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://www.paypal.com/sdk/js?client-id="+encodeURIComponent(PAYPAL_CLIENT_ID)+"&currency=MXN&locale=es_MX";s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+  return ppLoaded;
+}
+async function pagar(){
+  const o=pedido();
+  if(o.cliente.pago==="paypal"&&PAYPAL_CLIENT_ID){
+    try{await loadPayPal()}catch(e){$("#coErr").textContent="No se pudo cargar PayPal. Intenta de nuevo.";return}
+    o.folio=folio();$("#payBtn").hidden=true;$("#ppBox").innerHTML="";
+    window.paypal.Buttons({
+      createOrder:(d,a)=>{const m=v=>({currency_code:"MXN",value:v.toFixed(2)}),c=o.cliente;
+        const pu={description:"Pedido Alquimia Verde",custom_id:(c.tel||"").slice(0,127),
+          items:o.items.map(i=>({name:(i.nombre+(i.presentacion?" · "+i.presentacion:"")).slice(0,127),quantity:String(i.cantidad),unit_amount:m(i.precio)})),
+          amount:{...m(o.total),breakdown:{item_total:m(o.subtotal),shipping:m(o.envio)}}};
+        if(c.entrega==="envio")pu.shipping={name:{full_name:c.nombre},address:{address_line_1:c.calle,address_line_2:[c.colonia,c.ref].filter(Boolean).join(", "),admin_area_2:c.ciudad,admin_area_1:c.estado,postal_code:c.cp,country_code:"MX"}};
+        return a.order.create({purchase_units:[pu],payer:{email_address:c.correo},application_context:{shipping_preference:c.entrega==="envio"?"SET_PROVIDED_ADDRESS":"NO_SHIPPING"}})},
+      onApprove:(d,a)=>a.order.capture().then(()=>exito(o,false)),
+      onError:()=>{$("#coErr").textContent="El pago no se completó. Intenta de nuevo."}
+    }).render("#ppBox");return;
+  }
+  if(o.cliente.pago==="tarjeta"&&STRIPE_ENDPOINT){
+    o.folio=folio();$("#payBtn").disabled=true;$("#payBtn").textContent="Abriendo pago seguro…";
+    try{const r=await fetch(STRIPE_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});const j=await r.json();if(!j.url)throw 0;location.href=j.url}
+    catch(e){$("#payBtn").disabled=false;renderCheckout();$("#coErr").textContent="No se pudo abrir el pago con tarjeta. Intenta de nuevo."}
+    return;
+  }
+  o.folio=folio();simular(o);
+}
+
+$("#bar").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;renderBar();renderGrid()});
+$("#bar").addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;renderGrid()}});
+document.addEventListener("change",e=>{const s=e.target.closest("select[data-pid]");if(!s)return;const p=byId(s.dataset.pid),el=document.getElementById(s.dataset.pre+"p-"+p.id);if(el)el.textContent=money(p.v[+s.value].p)});
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]");if(o){openSheet(o.dataset.open);return}
+  const b=e.target.closest(".add");if(b){const sel=document.getElementById(b.dataset.pre+"-"+b.dataset.id);add(b.dataset.id,sel?+sel.value:null,b);return}
+  if(e.target.closest("[data-close]"))closeAll();
+  if(e.target.closest("[data-coclose]")){closeCheckout();if($("#cobody .done"))$("#cobody").innerHTML=CO_HTML}
+});
+$("#items").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.i!=null)cart[+b.dataset.i].q++;else{const i=+b.dataset.d;if(--cart[i].q<=0)cart.splice(i,1)}renderCart()});
+$("#openCart").addEventListener("click",openCart);
+$("#mob").addEventListener("click",openCart);
+$("#closeCart").addEventListener("click",closeAll);
+$("#scrim").addEventListener("click",closeAll);
+$("#toCheckout").addEventListener("click",openCheckout);
+$("#co").addEventListener("change",e=>{if(e.target.form)renderCheckout()});
+$("#co").addEventListener("input",e=>{if(e.target.getAttribute("aria-invalid")==="true"&&e.target.checkValidity())e.target.setAttribute("aria-invalid","false")});
+$("#co").addEventListener("submit",e=>{e.preventDefault();if(valid())pagar()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("#sim").hidden){if(!$("#simPay").disabled)$("#sim").hidden=true;return}if(anyOpen())closeAll();else if(!$("#co").hidden)closeCheckout()});
+renderBar();renderGrid();renderCart();
+}
+</script>
+</body>
+</html>
